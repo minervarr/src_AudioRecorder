@@ -1,0 +1,3 @@
+[submodule "audioengine"]
+	path = audioengine
+	url = https://github.com/minervarr/src_AudioEngine.git

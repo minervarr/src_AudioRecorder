@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Audio Recorder
+GenericName=Audio Recorder
+Comment=Bit-exact multi-interface USB audio recorder
+Exec=audio_recorder
+Icon=audio-recorder
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;
+Keywords=audio;record;flac;usb;interface;adc;
+StartupNotify=false
+StartupWMClass=audio-recorder

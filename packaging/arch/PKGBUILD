@@ -1,0 +1,76 @@
+# Maintainer: nava <nava@noreply.com>
+#
+# Audio Recorder, Arch package. Builds from the local checkout
+# (scripts/linux/build.sh --packages sets AUDIO_RECORDER_LOCAL_SRC) or, without
+# it, the latest pushed main. Submodules must be pushed before the parent.
+#
+#   cd packaging/arch && makepkg -f
+
+pkgname=audio-recorder
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Bit-exact multi-interface USB audio recorder (direct libusb capture to FLAC)'
+arch=('x86_64')
+url='https://github.com/minervarr/src_AudioRecorder'
+license=('custom')
+
+# libFLAC, libusb and freetype are linked statically.
+depends=('alsa-lib' 'vulkan-icd-loader' 'wayland' 'libxkbcommon' 'gcc-libs')
+# slangc is required at build time (shader-slang or shader-slang-bin); both
+# provide it at different prefixes, so it is checked in prepare() rather than named.
+makedepends=('git' 'cmake' 'ninja' 'vulkan-headers' 'wayland-protocols')
+options=('!lto' '!debug')
+install=audio-recorder.install
+
+_repo="git+${url}.git"
+_canvas="git+https://github.com/minervarr/src_VkCanvasLbLaw.git"
+_fonts="git+https://github.com/minervarr/src_VulkanFontEngine.git"
+if [[ -n "${AUDIO_RECORDER_LOCAL_SRC:-}" ]]; then
+    _repo="git+file://${AUDIO_RECORDER_LOCAL_SRC}"
+    _canvas="git+file://$(dirname "${AUDIO_RECORDER_LOCAL_SRC}")/src_VkCanvasLbLaw"
+    _fonts="git+file://$(dirname "${AUDIO_RECORDER_LOCAL_SRC}")/src_VulkanFontEngine"
+fi
+# The shared libraries are cloned NEXT TO the app: CMakeLists.txt finds them there by default (T30).
+source=("src_AudioRecorder::${_repo}#branch=main"
+        "src_VkCanvasLbLaw::${_canvas}#branch=main"
+        "src_VulkanFontEngine::${_fonts}#branch=main"
+        'audio-recorder.desktop'
+        'audio-recorder.svg')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+_slangc() {
+    command -v slangc 2>/dev/null && return
+    local p
+    for p in /opt/shader-slang/bin/slangc /opt/shader-slang-bin/bin/slangc; do
+        [[ -x $p ]] && { echo "$p"; return; }
+    done
+    return 1
+}
+
+prepare() {
+    cd "$srcdir/src_AudioRecorder"
+    _slangc >/dev/null || { echo "slangc not found: install shader-slang or shader-slang-bin" >&2; return 1; }
+    git submodule update --init --recursive
+    ( cd "$srcdir/src_VulkanFontEngine" && git submodule update --init --recursive )
+}
+
+build() {
+    cd "$srcdir/src_AudioRecorder"
+    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DRECORDER_STATE_HOME=.audio_recorder -DVCE_SLANGC="$(_slangc)"
+    cmake --build build --target audio_recorder
+}
+
+package() {
+    cd "$srcdir/src_AudioRecorder"
+    install -d "$pkgdir/opt/audio_recorder" "$pkgdir/usr/bin"
+    install -m755 build/audio_recorder "$pkgdir/opt/audio_recorder/audio_recorder"
+    cp -r build/assets build/fonts "$pkgdir/opt/audio_recorder/"
+    ln -s /opt/audio_recorder/audio_recorder "$pkgdir/usr/bin/audio_recorder"
+    install -Dm644 scripts/linux/70-audio-recorder-usb.rules \
+        "$pkgdir/usr/lib/udev/rules.d/70-audio-recorder-usb.rules"
+    install -Dm644 "$srcdir/audio-recorder.desktop" \
+        "$pkgdir/usr/share/applications/audio-recorder.desktop"
+    install -Dm644 "$srcdir/audio-recorder.svg" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/audio-recorder.svg"
+}

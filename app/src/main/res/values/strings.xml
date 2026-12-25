@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Audio Recorder</string>
+
+    <string name="no_device">Plug in a USB audio device</string>
+    <string name="device_no_capture">This device has no capture-capable formats</string>
+    <string name="device_format_summary">UAC%1$d · %2$d ch · up to %3$d Hz</string>
+    <string name="device_tap_to_grant">Tap to allow access</string>
+
+    <string name="format_sample_rate">Sample rate</string>
+    <string name="format_bit_depth">Bit depth</string>
+    <string name="format_channels">Channels</string>
+    <string name="format_rate_hz">%1$d Hz</string>
+    <string name="format_bits">%1$d-bit</string>
+    <string name="format_channels_value">%1$d ch</string>
+    <string name="format_unavailable">Format unavailable on this device</string>
+    <string name="best_format_label">Best available format</string>
+    <string name="latency_label">Low-latency mode (smaller buffers)</string>
+    <string name="ai_mode_label">AI noise reduction (DeepFilterNet3)</string>
+    <string name="dual_capture_label">Dual mic — USB + built-in</string>
+    <string name="recording_processing">Processing — AI denoising…</string>
+    <string name="recording_raw_suffix">(raw)</string>
+    <string name="recording_ai_suffix">(AI denoised)</string>
+
+    <string name="phone_mic_name">Built-in microphone</string>
+    <string name="phone_mic_unprocessed">Unprocessed source · no platform DSP</string>
+    <string name="phone_mic_processed">Voice-recognition source · platform DSP may apply</string>
+    <string name="format_diagnostic_path_usb">src USB · bit-perfect wire→FLAC</string>
+    <string name="format_diagnostic_path_mic_unprocessed">src built-in mic · UNPROCESSED</string>
+    <string name="format_diagnostic_path_mic_processed">src built-in mic · processed</string>
+
+    <string name="record_start">Record</string>
+    <string name="record_stop">Stop</string>
+    <string name="record_elapsed">● REC %1$s</string>
+    <string name="monitor_label">Monitor via USB output</string>
+    <string name="monitor_no_common_format">Monitor disabled: device input and output share no common format</string>
+    <string name="monitor_format_adjusted">Format adjusted for monitor compatibility</string>
+    <string name="volume_muted">muted</string>
+    <string name="volume_db_fmt">%1$+.1f dB</string>
+    <string name="format_diagnostic_in_fmt">in  %1$dHz / %2$db / %3$dch  subslot=%4$d</string>
+    <string name="format_diagnostic_out_fmt">out %1$dHz / %2$db / %3$dch  subslot=%4$d</string>
+    <string name="format_diagnostic_out_off">out (monitor off)</string>
+    <string name="format_diagnostic_out_mismatch">out %1$dHz / %2$db / %3$dch  subslot=%4$d  [MISMATCH]</string>
+    <string name="format_diagnostic_frames">frames=%1$,d</string>
+
+    <string name="request_permission_audio">Microphone access is required to record</string>
+    <string name="request_permission_usb">USB permission is required to access the device</string>
+    <string name="permission_denied">Permission denied</string>
+
+    <string name="recordings_header">Past recordings</string>
+    <string name="recordings_empty">No recordings yet</string>
+
+    <string name="recording_notification_channel">Recording</string>
+    <string name="recording_notification_channel_desc">Shows while audio is being recorded</string>
+    <string name="recording_notification_title">Recording</string>
+    <string name="recording_notification_text">Recording · %1$s</string>
+    <string name="recording_notification_starting">Starting…</string>
+    <string name="recording_notification_action_stop">Stop</string>
+
+    <string name="error_prefix">Error: %1$s</string>
+
+    <string name="playback_play">Play</string>
+    <string name="playback_pause">Pause</string>
+    <string name="playback_time_fmt">%1$d:%2$02d</string>
+    <string name="playback_eq_label">EQ</string>
+    <string name="playback_eq_off">Off</string>
+    <string name="playback_eq_pick">Pick EQ profile</string>
+    <string name="playback_eq_clear">No EQ (flat)</string>
+    <string name="playback_eq_no_profiles">No EQ profiles found</string>
+    <string name="playback_via_dac">USB DAC · bit-perfect</string>
+    <string name="playback_via_dac_mismatch">USB DAC · %1$d→%2$d-bit</string>
+    <string name="playback_via_speaker">Phone speaker</string>
+    <string name="playback_error_fmt">Playback error: %1$s</string>
+    <string name="playback_open_failed">Could not open recording</string>
+</resources>
