@@ -4,3 +4,6 @@
 [submodule "platform/android"]
 	path = platform/android
 	url = https://github.com/minervarr/src-android-audio-recorder.git
+[submodule "platform/linux"]
+	path = platform/linux
+	url = https://github.com/minervarr/src-linux-audio-recorder.git
