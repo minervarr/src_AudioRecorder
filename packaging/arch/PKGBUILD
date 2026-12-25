@@ -12,7 +12,7 @@ pkgrel=1
 pkgdesc='Bit-exact multi-interface USB audio recorder (direct libusb capture to FLAC)'
 arch=('x86_64')
 url='https://github.com/minervarr/src_AudioRecorder'
-license=('custom')
+license=('AGPL3')
 
 # libFLAC, libusb and freetype are linked statically.
 depends=('alsa-lib' 'jack2' 'vulkan-icd-loader' 'wayland' 'libxkbcommon' 'gcc-libs')
