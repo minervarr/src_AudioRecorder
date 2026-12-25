@@ -15,7 +15,7 @@ url='https://github.com/minervarr/src_AudioRecorder'
 license=('custom')
 
 # libFLAC, libusb and freetype are linked statically.
-depends=('alsa-lib' 'vulkan-icd-loader' 'wayland' 'libxkbcommon' 'gcc-libs')
+depends=('alsa-lib' 'jack2' 'vulkan-icd-loader' 'wayland' 'libxkbcommon' 'gcc-libs')
 # slangc is required at build time (shader-slang or shader-slang-bin); both
 # provide it at different prefixes, so it is checked in prepare() rather than named.
 makedepends=('git' 'cmake' 'ninja' 'vulkan-headers' 'wayland-protocols')
