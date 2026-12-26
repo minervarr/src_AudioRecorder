@@ -1,9 +1,9 @@
 [submodule "audioengine"]
 	path = audioengine
-	url = https://github.com/minervarr/src-audio-engine.git
+	url = https://github.com/minervarr/src_AudioEngine.git
 [submodule "platform/android"]
 	path = platform/android
-	url = https://github.com/minervarr/src-android-audio-recorder.git
+	url = https://github.com/minervarr/src_android_AudioRecorder.git
 [submodule "platform/linux"]
 	path = platform/linux
-	url = https://github.com/minervarr/src-linux-audio-recorder.git
+	url = https://github.com/minervarr/src_linux_AudioRecorder.git
