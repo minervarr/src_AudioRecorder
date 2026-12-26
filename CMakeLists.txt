@@ -154,15 +154,4 @@ add_custom_command(TARGET audio_recorder POST_BUILD
         $<TARGET_FILE_DIR:audio_recorder>/fonts/cmu.ttf)
 endif()
 
-# ---------- headless capture tool (hardware verification) ----------
-if(TARGET recorder_core)
-    add_executable(multi_capture tools/multi_capture.cc)
-    target_link_libraries(multi_capture PRIVATE recorder_core)
-endif()
-
-# ---------- offline tool: align a multi-interface session ----------
-if(TARGET ae_flac)
-    add_executable(session_align tools/session_align.cc core/align.cc)
-    target_include_directories(session_align PRIVATE core ${AE_ROOT}/backends/flac ${AE_ROOT}/core/include)
-    target_link_libraries(session_align PRIVATE ae_flac)
-endif()
+# The hardware capture and session-align tools live in the sibling repository test-audio-recorder.
