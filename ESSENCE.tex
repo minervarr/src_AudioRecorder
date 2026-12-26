@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{src\_AudioRecorder --- ESSENCE}\author{AudioRecorder}\date{2026-12-26}
+\begin{document}\maketitle
+
+\section{What the essential code is}
+A bit-exact multi-interface USB audio recorder: it opens USB audio interfaces directly (libusb through the bundled engine, no sound server), records every attached interface at once, one FLAC per device, tags each file with device, channel labels, start and end time on a shared monotonic clock, measured drift and loss counters, and can align the takes offline. The user interface is the same on desktop and phone (default of the project layout), so it is shared here. The whole repository is the essential part; there is no wrapper folder.
+\begin{itemize}[nosep]
+\item \code{src/}: the capture library (CMake target \code{recorder\_core}, no GUI, no Vulkan, no Wayland): \code{session.\{cc,hh\}} (process-wide session: capture, monitor, FLAC writing, playback), \code{multi.\{cc,hh\}} (multi-interface session), \code{align.\{cc,hh\}} (offline aligner), \code{meter.hh}.
+\item \code{gui/}: the shared view (\code{recorder\_view}, controller \code{recorder\_ctl.hh}, platform seam \code{plat.hh}). It includes no JNI, NDK, ALSA or JACK header; every platform difference goes through \code{plat.hh}. \code{ui\_min\_text\_size.gen.h} is the host-measured font geometry, checked in.
+\item \code{assets/fonts/cmu\_serif\_roman.ttf}: the one font of the UI (CMU Serif, SIL OFL).
+\item \code{cmake/RecorderSlangc.cmake}: resolves \code{slangc} for any build that compiles the framework shaders.
+\item \code{src\_AudioEngine}: bundled submodule (see below). \code{CMakeLists.txt} (configures standalone), \code{LICENSE} (AGPL-3.0).
+\end{itemize}
+
+\section{What is deliberately outside, and why}
+\begin{itemize}[nosep]
+\item Entry points, bridges, Gradle, manifests, Java (\code{RecorderService}), icons, scripts, shaders build and the executable: per platform. They live in \code{src\_linux\_AudioRecorder} and \code{src\_android\_AudioRecorder}, which contain this repository as a submodule (never the reverse).
+\item Packaging (PKGBUILD, \code{.desktop}, udev rule): \code{test\_AudioRecorder/packaging} until a public release.
+\item Tests and developer tools (\code{multi\_capture}, \code{session\_align}): \code{test\_AudioRecorder}. Manuals and audits: \code{doc\_AudioRecorder}.
+\item The UI framework (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}, \code{src\_VkCompute}): shared sibling checkouts that the platform repository builds; they are not bundled here because only the GUI needs them and the platform decides how to build them.
+\end{itemize}
+
+\section{What each platform repository must provide}
+\begin{itemize}[nosep]
+\item Build the framework, then set \code{RECORDER\_GUI\_LINK\_LIBS} (list of framework targets) \emph{before} \code{add\_subdirectory(src\_AudioRecorder)}; \code{recorder\_gui} (static) then exists. Without that variable only \code{recorder\_core} is built.
+\item The \code{plat::} implementation (\code{bridge.cc}: device enumeration, permission, storage paths), the entry point (\code{app\_shell\_main} on Linux, NativeActivity on Android), the shaders, the font copy (\code{RECORDER\_FONT\_FILE} to \code{fonts/cmu.ttf}), packaging and signing.
+\item Variables exposed by this CMake: \code{RECORDER\_SRC\_DIR}, \code{RECORDER\_FONT\_FILE}, \code{RECORDER\_MIN\_TEXT\_SIZE\_HEADER}, \code{RECORDER\_SLANGC\_CMAKE}. Clipforge reads the last three instead of reaching into private paths.
+\end{itemize}
+
+\section{Bundled libraries and why}
+\code{src\_AudioEngine} (submodule, folder named like its repository): USB audio, FLAC encode and decode, ALSA, JACK, AAudio. It has its own submodules (libusb, flac). Initialise with \code{git submodule update --init --recursive}.
+
+\section{How to embed}
+Another application takes \code{recorder\_core} through \code{add\_subdirectory(src\_AudioRecorder)} (no GUI is built unless \code{RECORDER\_GUI\_LINK\_LIBS} is set) and links it; the include directories and compile definitions travel with the target. If it also embeds \code{src\_AudioEngine} itself it must not add it twice: use this checkout's one.
+\end{document}
