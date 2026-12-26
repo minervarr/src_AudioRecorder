@@ -19,7 +19,7 @@ A bit-exact multi-interface USB audio recorder: it opens USB audio interfaces di
 \item Entry points, bridges, Gradle, manifests, Java (\code{RecorderService}), icons, scripts, shaders build and the executable: per platform. They live in \code{src\_linux\_AudioRecorder} and \code{src\_android\_AudioRecorder}, which contain this repository as a submodule (never the reverse).
 \item Packaging (PKGBUILD, \code{.desktop}, udev rule): \code{test\_AudioRecorder/packaging} until a public release.
 \item Tests and developer tools (\code{multi\_capture}, \code{session\_align}): \code{test\_AudioRecorder}. Manuals and audits: \code{doc\_AudioRecorder}.
-\item The UI framework (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}, \code{src\_VkCompute}): shared sibling checkouts that the platform repository builds; they are not bundled here because only the GUI needs them and the platform decides how to build them.
+\item The UI framework (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}, \code{src\_VkCompute}): not bundled here because only the GUI needs them and the platform decides how to build them: \code{src\_android\_AudioRecorder} and \code{src\_linux\_AudioRecorder} each bundle \code{src\_VkCanvasLbLaw} (with \code{src\_VulkanFontEngine} nested) as a submodule.
 \end{itemize}
 
 \section{What each platform repository must provide}
